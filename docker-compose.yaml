@@ -1,6 +1,6 @@
 services:
   db:
-    image: mysql
+    image: mysql:8.0
     container_name: taskboard-db
     volumes:
       - db_data:/var/lib/mysql
@@ -8,7 +8,7 @@ services:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: taskboard
     healthcheck:
-      test: ["CMD", "mysqladmin","ping", "-h" , "localhost", "-uroot", "-ppassword"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-ppassword"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -23,8 +23,10 @@ services:
       DB_PASSWORD: password
       DB_NAME: taskboard
     depends_on:
-      - db
-      
+      db:
+        condition: service_healthy
+    restart: on-failure
+
   frontend:
     build: ./frontend
     container_name: taskboard-frontend
