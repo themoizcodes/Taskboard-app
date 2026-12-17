@@ -37,6 +37,7 @@ pipeline{
             steps{
                 echo "this is deploying the code"
                 sh "docker compose down -v && docker compose up -d"
+                echo "yahoooooooo"
             }
         }
         
